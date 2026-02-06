@@ -410,11 +410,17 @@ MemoH6.displayName = "MarkdownH6";
 type TableProps = WithNode<JSX.IntrinsicElements["table"]>;
 const MemoTable = memo<TableProps>(
   ({ children, className, node, ...props }: TableProps) => {
-    const { controls: controlsConfig } = useContext(StreamdownContext);
+    const { controls: controlsConfig, controlPosition } =
+      useContext(StreamdownContext);
     const showTableControls = shouldShowControls(controlsConfig, "table");
 
     return (
-      <Table className={className} showControls={showTableControls} {...props}>
+      <Table
+        className={className}
+        controlPosition={controlPosition}
+        showControls={showTableControls}
+        {...props}
+      >
         {children}
       </Table>
     );

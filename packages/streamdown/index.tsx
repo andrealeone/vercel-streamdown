@@ -87,6 +87,7 @@ export type StreamdownProps = Options & {
   shikiTheme?: [BundledTheme, BundledTheme];
   mermaid?: MermaidOptions;
   controls?: ControlsConfig;
+  controlPosition?: "top" | "bottom";
   isAnimating?: boolean;
   caret?: keyof typeof carets;
   plugins?: PluginConfig;
@@ -128,6 +129,7 @@ const carets = {
 export interface StreamdownContextType {
   shikiTheme: [BundledTheme, BundledTheme];
   controls: ControlsConfig;
+  controlPosition: "top" | "bottom";
   isAnimating: boolean;
   mode: "static" | "streaming";
   mermaid?: MermaidOptions;
@@ -137,6 +139,7 @@ export interface StreamdownContextType {
 const defaultStreamdownContext: StreamdownContextType = {
   shikiTheme: ["github-light", "github-dark"],
   controls: true,
+  controlPosition: "top",
   isAnimating: false,
   mode: "streaming",
   mermaid: undefined,
@@ -226,6 +229,7 @@ export const Streamdown = memo(
     shikiTheme = defaultShikiTheme,
     mermaid,
     controls = true,
+    controlPosition = "top",
     isAnimating = false,
     BlockComponent = Block,
     parseMarkdownIntoBlocksFn = parseMarkdownIntoBlocks,
@@ -290,6 +294,7 @@ export const Streamdown = memo(
       () => ({
         shikiTheme: plugins?.code?.getThemes() ?? shikiTheme,
         controls,
+        controlPosition,
         isAnimating,
         mode,
         mermaid,
@@ -298,6 +303,7 @@ export const Streamdown = memo(
       [
         shikiTheme,
         controls,
+        controlPosition,
         isAnimating,
         mode,
         mermaid,
